@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05030a;
+  --foreground: #e8e0e0;
+
+  /* Sharingan palette */
+  --sharingan-red: #cc1a1a;
+  --sharingan-deep: #8b0000;
+  --sharingan-crimson: #3d0000;
+  --sharingan-glow: #ff2222;
+  --sharingan-black: #0a0305;
+  --moon-red: #9b1c1c;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sharingan-red: var(--sharingan-red);
+  --color-sharingan-deep: var(--sharingan-deep);
+  --color-sharingan-crimson: var(--sharingan-crimson);
+  --color-sharingan-glow: var(--sharingan-glow);
+  --color-sharingan-black: var(--sharingan-black);
+  --color-moon-red: var(--moon-red);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar — dark and minimal */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sharingan-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sharingan-deep);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sharingan-red);
+}
+
+/* Selection */
+::selection {
+  background: var(--sharingan-deep);
+  color: var(--foreground);
+}
+
+/* Utility: prevent FOUC on canvas elements */
+canvas {
+  display: block;
+}
