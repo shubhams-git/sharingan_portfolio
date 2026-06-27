@@ -38,11 +38,13 @@ const particleOptions: ISourceOptions = {
 interface AtmosphereParticlesProps {
   className?: string;
   visible?: boolean;
+  style?: React.CSSProperties;
 }
 
 export default function AtmosphereParticles({
   className,
   visible = true,
+  style,
 }: AtmosphereParticlesProps) {
   const initEngine = useCallback(async (engine: Engine) => {
     await loadSlim(engine);
@@ -51,12 +53,14 @@ export default function AtmosphereParticles({
   if (!visible) return null;
 
   return (
-    <ParticlesProvider init={initEngine}>
-      <Particles
-        id="atmosphere-particles"
-        className={className}
-        options={particleOptions}
-      />
-    </ParticlesProvider>
+    <div style={style}>
+      <ParticlesProvider init={initEngine}>
+        <Particles
+          id="atmosphere-particles"
+          className={className}
+          options={particleOptions}
+        />
+      </ParticlesProvider>
+    </div>
   );
 }
